@@ -24,8 +24,8 @@ importers:
         specifier: ^7.1.0
         version: 7.1.0(semantic-release@26.0.2)
       '@semantic-release/git':
-        specifier: ^11.0.1
-        version: 11.0.1(semantic-release@26.0.2)
+        specifier: ^12.0.0
+        version: 12.0.0(@semantic-release/core@1.0.0)
       cpy-cli:
         specifier: ^7.0.0
         version: 7.0.0
@@ -241,6 +241,12 @@ packages:
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
+  '@semantic-release/commit-analyzer@14.0.0':
+    resolution: {integrity: sha512-AkO8OFLLCb3rYReJF0w7YP2h7KaIWk42dMsGQx8DM+iqYVRYst/CBfhprDFmAWiZYHfTbvdDYNI3M00o/7dcCQ==}
+    engines: {node: '>=26.13'}
+    peerDependencies:
+      '@semantic-release/core': '>=1.0.0'
+
   '@semantic-release/commit-analyzer@14.0.0-beta.6':
     resolution: {integrity: sha512-8/ErWcGeHThmKv0B8FUjDN8By4KZ2SQUPfViCa0noaRgqewubqJla9C880+U9b2wVkk5jWIe9OhFt0XGn+S7fg==}
     engines: {node: '>=26.13'}
@@ -261,11 +267,11 @@ packages:
     peerDependencies:
       semantic-release: '>=24.1.0'
 
-  '@semantic-release/git@11.0.1':
-    resolution: {integrity: sha512-Zr8BUYCTZMc8V6wDKN2dpR7nJgewd9I6THL3ydLTnp3OEdTo1/4RBLNYaeRucYMsjMv+BXoCNfXA0NADj1kwhw==}
-    engines: {node: ^22.22.2 || >=24.15}
+  '@semantic-release/git@12.0.0':
+    resolution: {integrity: sha512-cpjgM8FlTlfpr+3xF90gnA08mIRrpk8rZ9Hn5SOmtDgDZOYq2jAoHRDyVdxYiuP+QfRBWdOzxSyNS+8k+nUFHQ==}
+    engines: {node: '>=26.13'}
     peerDependencies:
-      semantic-release: '>=20.1.0'
+      '@semantic-release/core': '>=1.0.0'
 
   '@semantic-release/github@12.0.11':
     resolution: {integrity: sha512-/8JPlFOV8he+gs+kS8Gx0tNWBboCRBd1q3y7pQhYwtrBL0CzDe9yzguZZAfnjGM2duWYB3rEYn9BdYLu9x00cg==}
@@ -1803,6 +1809,20 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
+  '@semantic-release/commit-analyzer@14.0.0(@semantic-release/core@1.0.0)':
+    dependencies:
+      '@semantic-release/core': 1.0.0
+      conventional-changelog-angular: 9.4.1
+      conventional-changelog-conventionalcommits: 10.4.1
+      conventional-commits-filter: 6.0.1
+      conventional-commits-parser: 7.1.5
+      debug: 4.4.3
+      import-from-esm: 2.0.0
+      lodash-es: 4.18.1
+      micromatch: 4.0.8
+    transitivePeerDependencies:
+      - supports-color
+
   '@semantic-release/commit-analyzer@14.0.0-beta.6(@semantic-release/core@1.0.0)':
     dependencies:
       '@semantic-release/core': 1.0.0
@@ -1819,7 +1839,7 @@ snapshots:
 
   '@semantic-release/core@1.0.0':
     dependencies:
-      '@semantic-release/commit-analyzer': 14.0.0-beta.6(@semantic-release/core@1.0.0)
+      '@semantic-release/commit-analyzer': 14.0.0(@semantic-release/core@1.0.0)
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.1.0
       cosmiconfig: 10.0.1
@@ -1857,8 +1877,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@semantic-release/git@11.0.1(semantic-release@26.0.2)':
+  '@semantic-release/git@12.0.0(@semantic-release/core@1.0.0)':
     dependencies:
+      '@semantic-release/core': 1.0.0
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.1.0
       debug: 4.4.3
@@ -1867,7 +1888,6 @@ snapshots:
       lodash-es: 4.18.1
       micromatch: 4.0.8
       p-reduce: 3.0.0
-      semantic-release: 26.0.2
     transitivePeerDependencies:
       - supports-color
 
